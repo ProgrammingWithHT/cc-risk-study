@@ -1,0 +1,11 @@
+# Tested versions (December 2026). Newer minor versions should work; the CSV outputs in
+# results/ were produced with exactly these.
+lizard==1.26.1
+pandas==3.0.5
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+matplotlib==3.11.2
+PyYAML==6.0.3
+pytest==9.1.1

@@ -1,0 +1,97 @@
+{
+  "n_train": 25217,
+  "n_holdout": 25217,
+  "n_synthetic": 25217,
+  "fidelity": {
+    "ks_statistic": {
+      "nloc": 0.00384661141293563,
+      "ccn": 0.004084546139509038,
+      "token_count": 0.005432842923424719,
+      "parameter_count": 0.002220724114684547,
+      "length": 0.019708926517825298
+    },
+    "max_abs_spearman_difference": 0.019443027712114147,
+    "mean_abs_spearman_difference": 0.007064419651685044,
+    "spearman_with_cc_real_vs_synthetic": {
+      "nloc": [
+        0.7994345169657872,
+        0.7985863451196747
+      ],
+      "token_count": [
+        0.8313629848394739,
+        0.8329059875779803
+      ],
+      "parameter_count": [
+        0.2641210767521538,
+        0.26269471748988776
+      ],
+      "length": [
+        0.7550359530114225,
+        0.7744789807235364
+      ]
+    },
+    "risk_share_real": {
+      "Low": 0.9267,
+      "Medium": 0.0502,
+      "High": 0.0231
+    },
+    "risk_share_synthetic": {
+      "Low": 0.9272,
+      "Medium": 0.0504,
+      "High": 0.0224
+    },
+    "language_share_real": {
+      "PHP": 0.5531,
+      "JavaScript": 0.4469
+    },
+    "language_share_synthetic": {
+      "PHP": 0.5592,
+      "JavaScript": 0.4408
+    }
+  },
+  "utility": {
+    "train_real_test_real": {
+      "accuracy": 0.9512233810524646,
+      "macro_f1": 0.7318928919083295,
+      "mcc": 0.6321444800635827,
+      "Medium_recall": 0.47870662460567825,
+      "High_recall": 0.6958762886597938
+    },
+    "train_synthetic_test_real": {
+      "accuracy": 0.9499543958440735,
+      "macro_f1": 0.7363278390340279,
+      "mcc": 0.6413364696182364,
+      "Medium_recall": 0.5496845425867508,
+      "High_recall": 0.6821305841924399
+    }
+  },
+  "privacy": {
+    "median_dcr_synthetic": 0.03749288702105377,
+    "median_dcr_holdout": 0.0,
+    "p05_dcr_synthetic": 0.0,
+    "p05_dcr_holdout": 0.0,
+    "exact_match_share_synthetic": 0.4036959194194393,
+    "exact_match_share_holdout": 0.5186580481421263,
+    "unique_train_records": 12898,
+    "unique_records_reproduced_by_synthetic": 0.08288106683206699,
+    "unique_records_also_in_holdout": 0.11009458830826485
+  },
+  "ablation": {
+    "one_copula_per_language_uncalibrated": {
+      "max_abs_spearman_difference": 0.061430536660475044,
+      "tstr_accuracy": 0.9406352857199508,
+      "tstr_macro_f1": 0.6359907002099069,
+      "tstr_mcc": 0.496740514950633,
+      "tstr_Medium_recall": 0.25630914826498424,
+      "tstr_High_recall": 0.5446735395189003
+    },
+    "per_risk_band_uncalibrated": {
+      "max_abs_spearman_difference": 0.06536231918469904,
+      "tstr_accuracy": 0.9502716421461712,
+      "tstr_macro_f1": 0.7413039111992772,
+      "tstr_mcc": 0.6467838777357149,
+      "tstr_Medium_recall": 0.5630914826498423,
+      "tstr_High_recall": 0.6890034364261168
+    }
+  }
+}

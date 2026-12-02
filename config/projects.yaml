@@ -1,0 +1,50 @@
+# Open-source projects analysed in the study. Each is pinned to a release tag; the commit SHA
+# actually analysed is recorded in data/projects.csv when the miner runs.
+# `include` restricts analysis to the production source directories. Only files in the
+# project's `language` are analysed; tests, docs, build output and directories named vendor,
+# third_party/ThirdParty etc. are skipped (see EXCLUDED_DIRS in src/ccrisk/config.py), and
+# `exclude` lists further bundled third-party libraries that live inside a project's tree.
+projects:
+  # ---------------- JavaScript ----------------
+  - {name: express,     repo: expressjs/express,     tag: v5.3.0,   language: JavaScript, domain: Web framework,       license: MIT, include: [lib, index.js]}
+  - {name: lodash,      repo: lodash/lodash,         tag: 4.18.1,   language: JavaScript, domain: Utility library,     license: MIT, include: [lodash.js]}
+  - {name: moment,      repo: moment/moment,         tag: 2.31.0,   language: JavaScript, domain: Date library,        license: MIT, include: [src/lib]}
+  - {name: webpack,     repo: webpack/webpack,       tag: v5.113.0, language: JavaScript, domain: Build tool,          license: MIT, include: [lib]}
+  - {name: eslint,      repo: eslint/eslint,         tag: v10.16.0, language: JavaScript, domain: Static analysis,     license: MIT, include: [lib]}
+  - {name: knex,        repo: knex/knex,             tag: 3.3.0,    language: JavaScript, domain: SQL query builder,   license: MIT, include: [lib]}
+  - {name: sequelize,   repo: sequelize/sequelize,   tag: v6.37.8,  language: JavaScript, domain: ORM,                 license: MIT, include: [src, lib]}
+  - {name: jquery,      repo: jquery/jquery,         tag: 4.1.0,    language: JavaScript, domain: DOM library,         license: MIT, include: [src]}
+  # ---------------- PHP ----------------
+  - {name: laravel,     repo: laravel/framework,     tag: v13.45.0, language: PHP,        domain: Web framework,       license: MIT, include: [src]}
+  - {name: composer,    repo: composer/composer,     tag: 2.11.3,   language: PHP,        domain: Dependency manager,  license: MIT, include: [src]}
+  - {name: guzzle,      repo: guzzle/guzzle,         tag: 8.6.2,    language: PHP,        domain: HTTP client,         license: MIT, include: [src]}
+  - {name: monolog,     repo: Seldaek/monolog,       tag: 3.13.0,   language: PHP,        domain: Logging library,     license: MIT, include: [src]}
+  - {name: phpmailer,   repo: PHPMailer/PHPMailer,   tag: v7.3.0,   language: PHP,        domain: E-mail library,      license: LGPL-2.1, include: [src]}
+  - name: wordpress
+    repo: WordPress/WordPress
+    tag: 7.1.5
+    language: PHP
+    domain: CMS application
+    license: GPL-2.0-or-later
+    include: [wp-includes, wp-admin]
+    exclude:              # libraries WordPress bundles but does not develop
+      - wp-includes/ID3                 # getID3
+      - wp-includes/IXR                 # Incutio XML-RPC
+      - wp-includes/PHPMailer           # PHPMailer (analysed separately as its own project)
+      - wp-includes/Requests            # Requests for PHP
+      - wp-includes/SimplePie           # SimplePie
+      - wp-includes/Text                # PEAR Text_Diff
+      - wp-includes/sodium_compat       # paragonie/sodium_compat
+      - wp-includes/php-ai-client       # bundled Composer package with its own namespace
+      - wp-includes/atomlib.php         # AtomLib
+      - wp-includes/class-avif-info.php # port of libavifinfo
+      - wp-includes/class-json.php      # PEAR Services_JSON
+      - wp-includes/class-phpass.php    # phpass
+      - wp-includes/class-pop3.php      # SquirrelMail POP3 class
+      - wp-includes/class-snoopy.php    # Snoopy
+      - wp-admin/includes/class-pclzip.php   # PclZip
+      - wp-admin/includes/class-ftp.php      # ftp class by Alexey Dotsenko
+      - wp-admin/includes/class-ftp-pure.php
+      - wp-admin/includes/class-ftp-sockets.php
+  - {name: codeigniter, repo: codeigniter4/CodeIgniter4, tag: v4.7.6, language: PHP,     domain: Web framework,       license: MIT, include: [system]}
+  - {name: slim,        repo: slimphp/Slim,          tag: 4.16.0,   language: PHP,        domain: Micro-framework,     license: MIT, include: [Slim]}

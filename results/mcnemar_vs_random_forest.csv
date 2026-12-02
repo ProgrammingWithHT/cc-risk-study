@@ -1,0 +1,9 @@
+model,only_first_correct,only_second_correct,p_value
+Naive Bayes,538,206,4.894325178659878e-35
+Decision tree,208,104,3.98604334137928e-09
+SVM,102,133,0.05011785672085593
+Gradient boosting,88,123,0.019035632981891603
+XGBoost,71,95,0.07391909261216233
+Majority class,404,145,2.898281210085508e-29
+NLOC only (depth-2 tree),285,152,1.9805775273551712e-10
+"Random forest, class-balanced",224,132,1.2425028888912608e-06
