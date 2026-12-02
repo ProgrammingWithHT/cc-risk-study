@@ -15,7 +15,9 @@ paper/values.py, so the manuscript always matches the analysis outputs. Markdown
   @fig:x, @tab:x, (@eq:x)                 cross-references ("Fig. 3", "Table II", "(2)")
   $$ latex $$ {#eq:label}                 display equation (one line)
   ![Caption](name){#fig:label width=column|page}
-  Table: Caption {#tab:label width=column|page cols=lrr widths=3,1,1}
+  Table: Caption {#tab:label width=column|page cols=lrr widths=3,1,1 [align=lrr]}
+                                          (cols is the LaTeX column spec, e.g. P{3cm} for a
+                                          wrapping column; align gives Word's l/c/r per column)
   | markdown | table |   (a row "| _Group_ | | |" becomes a spanning group label)
   Note: table note
   [@key]: reference text                  reference list (under # References)
@@ -162,7 +164,8 @@ def parse(md: str) -> dict:
             blocks.append({"type": "table", "caption": m.group(1), "id": a["id"], "width": a.get("width", "column"),
                            "cols": a.get("cols", "l" + "c" * (ncol - 1)), "widths": widths,
                            "header": rows[0], "rows": rows[1:], "note": note,
-                           "size": a.get("size", "footnotesize"), "sep": a.get("sep", "4pt")})
+                           "size": a.get("size", "footnotesize"), "sep": a.get("sep", "4pt"),
+                           "align": a.get("align"), "stretch": a.get("stretch")})
             i = j
             continue
         if s.startswith("- "):
@@ -456,6 +459,7 @@ PREAMBLE = r"""\documentclass[journal]{IEEEtran}
 \usepackage{xcolor}
 \usepackage{url}
 \newcommand{\authnote}[1]{\textcolor{red}{\textbf{[AUTHORS: #1]}}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \hyphenation{Java-Script Word-Press Code-Igniter web-pack Seq-uel-ize Lar-a-vel}
 \begin{document}
 """
@@ -467,6 +471,8 @@ def tex_table(b: dict, doc: dict) -> str:
     ncol = len(b["header"])
     out = [f"\\begin{{{env}}}[!t]", "\\centering", f"\\caption{{{to_tex(b['caption'], doc)}}}",
            f"\\label{{{b['id']}}}", f"\\{b['size']}", f"\\setlength{{\\tabcolsep}}{{{b['sep']}}}"]
+    if b.get("stretch"):
+        out.append(f"\\renewcommand{{\\arraystretch}}{{{b['stretch']}}}")
     cols = b["cols"]
     if page:
         out.append("\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}" + cols + "@{}}")
@@ -558,6 +564,7 @@ def blocks_for_word(doc: dict) -> dict:
         elif t == "table":
             out["blocks"].append({
                 "type": t, "num": b["num"], "width": b["width"], "widths": b["widths"], "cols": b["cols"],
+                "align": b.get("align"),
                 "caption": to_runs(b["caption"], doc), "header": [to_runs(c, doc) for c in b["header"]],
                 "rows": [{"group": to_runs(r[0].strip("_"), doc)} if (r[0].startswith("_") and r[0].endswith("_")
                                                                          and not any(r[1:]))

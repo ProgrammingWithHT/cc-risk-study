@@ -10,6 +10,7 @@
 \usepackage{xcolor}
 \usepackage{url}
 \newcommand{\authnote}[1]{\textcolor{red}{\textbf{[AUTHORS: #1]}}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \hyphenation{Java-Script Word-Press Code-Igniter web-pack Seq-uel-ize Lar-a-vel}
 \begin{document}
 \title{Cyclomatic Complexity Risk in JavaScript and PHP: A Reproducible Correlation and Machine-Learning Study With a Privacy-Preserving Synthetic Twin}
@@ -59,6 +60,8 @@ For a control-flow graph with $E$ edges, $N$ nodes and $P$ connected components,
 \end{equation}
 which for a single structured function equals the number of decision points plus one \cite{mccabe1976}. Tools such as Lizard \cite{lizard} count \texttt{if}, \texttt{for}, \texttt{while}, \texttt{case}, \texttt{catch}, the Boolean operators \texttt{\&\&} and \texttt{||} and the ternary operator. McCabe proposed 10 as an upper limit, and NIST's structured-testing methodology adopted it \cite{watson1996}; the SEI added the bands used here \cite{sei1997}. CC is criticised for treating all decisions alike, ignoring nesting and data flow, and scoring regular \texttt{switch}-based code as complex, which motivated alternatives such as cognitive complexity \cite{campbell2018}.
 
+Several metrics extend CC. Madi et al. added intra- and inter-module coupling through Total and Coupled Cyclomatic Complexity \cite{madi2013}. Thathsarani \cite{thathsarani2024} and Buddhadasa \cite{buddhadasa2024} proposed enhanced CC variants that add statement, input and output counts, evaluated on small datasets. Kataieva and Nemec combined CC with a Relative Complexity Index (RCI) and Interaction Complexity (IC) to detect code smells in object-oriented systems \cite{kataieva2025}. Cognitive complexity targets understandability rather than testability \cite{campbell2018}: in a study in which 216 early-career developers rated 12 Java classes, both metrics were only modest predictors of perceived understandability, and the predictive power of CC dropped substantially once class size was controlled \cite{esposito2025}. On the tooling side, Ogunrinde and Akinola built a multi-language CC tool that maps functions to risk levels \cite{ogunrinde2021}, and Al-Fawareh and Al-Shdaifat used static quality metrics to compare AI-generated and human-written code \cite{alfawareh2025}.
+
 
 \subsection{Cyclomatic Complexity Versus Size}
 Size confounds most software metrics: when it is controlled, many apparent relationships between metrics and quality weaken or disappear \cite{elemam2001,gil2017}. For CC specifically, reported correlations with lines of code range from moderate to almost perfect. Landman et al. traced much of this variation to aggregation: correlations computed over files or systems are inflated because both quantities are sums over the same functions \cite{landman2016}. De Silva et al. computed CC, lines of code and MI for ten Python programs with Radon and reported program-level Pearson correlations of 0.978 (CC with lines of code) and $-0.887$ (CC with MI) \cite{desilva2023}. With ten programs the confidence interval of such a coefficient is wide, and program-level sums say little about the functions developers actually refactor.
@@ -75,12 +78,43 @@ where the comment percentage $C$ is converted to radians as in Radon. Because $V
 
 
 \subsection{Machine Learning on Code Metrics}
-Static code metrics are standard inputs for defect prediction, where simple learners such as Naive Bayes perform well \cite{menzies2007} and the differences among the best classifiers are often small \cite{lessmann2008,ghotra2015}, while hyperparameter tuning can matter \cite{tantithamthavorn2019}. Models trained on correlated metrics are hard to interpret: impurity-based importance is biased \cite{strobl2007}, and collinear metrics share or swap importance, which motivates removing them before interpretation \cite{jiarpakdee2021}. Odeh et al. applied machine learning to CC itself, representing each source sample by counts of its character bigrams and training Multinomial Naive Bayes to assign one of ten CC levels; with a curated sample and one train--test split they reported 97.3\% accuracy \cite{odeh2024}. Because CC is defined by counting decision tokens, any such model should be compared with counting them directly.
+Static code metrics are standard inputs for defect prediction, where simple learners such as Naive Bayes perform well \cite{menzies2007} and the differences among the best classifiers are often small \cite{lessmann2008,ghotra2015}, while hyperparameter tuning can matter \cite{tantithamthavorn2019}. Recent work combines learners and feature types: Ali et al. used a voting ensemble of random forest, support vector machine and Naive Bayes with genetic-algorithm feature selection \cite{ali2024}, Li et al. averaged XGBoost and LightGBM models for within- and cross-project prediction \cite{li2025}, Abdu et al. fused semantic and traditional features in a hybrid deep model \cite{abdu2024}, and Cernau et al. evaluated a hybrid CC that adds inherited complexity as a defect-prediction feature \cite{cernau2025}. Models trained on correlated metrics are hard to interpret: impurity-based importance is biased \cite{strobl2007}, and collinear metrics share or swap importance, which motivates removing them before interpretation \cite{jiarpakdee2021}. Odeh et al. applied machine learning to CC itself, representing each source sample by counts of its character bigrams and training Multinomial Naive Bayes to assign one of ten CC levels; with a curated sample and one train--test split they reported 97.3\% accuracy \cite{odeh2024}. Because CC is defined by counting decision tokens, any such model should be compared with counting them directly.
 
 
 \subsection{Privacy-Preserving Sharing of Software Data}
 Industrial metrics are often confidential. Peters and Menzies proposed MORPH, which perturbs defect data while keeping it useful for prediction \cite{peters2012}, and later combined it with data minimisation in LACE \cite{peters2013}. Synthetic data offers an alternative: a generative model is fitted to the private table and only samples are released. Gaussian copulas, which keep each column's marginal distribution and model dependence through the correlation of normal scores \cite{nelsen2006}, are a common choice for tabular data \cite{patki2016}. Synthetic data are judged by fidelity, by utility, usually measured by training on synthetic data and testing on real data (TSTR) \cite{esteban2017}, and by privacy, for example through the distance from each synthetic record to its closest real record (DCR) \cite{park2018}. Such empirical checks are not a formal guarantee \cite{stadler2022,dwork2014}, which we return to in Section V.
 
+
+\subsection{Summary}
+Table~\ref{tab:related} compares the studies closest to this one. Each row ends with what the study leaves open for the questions asked here. No earlier study combines function-level and aggregated correlations with size control, a statistically tested comparison of several classifiers against trivial baselines, a reproduction of a text-based CC model against the counting rule, and a way to bring proprietary metrics into the analysis without sharing them.
+
+\begin{table*}[!t]
+\centering
+\caption{Summary of related work and the gap addressed by this study}
+\label{tab:related}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}P{2.9cm}cP{4.5cm}P{3.9cm}P{4.3cm}@{}}
+\toprule
+Study & Year & Approach & Data & Limitation relative to this study \\
+\midrule
+McCabe \cite{mccabe1976} & 1976 & Defines CC from the control-flow graph; proposes 10 as a limit & Example programs & Control flow only; no data on size or risk \\
+Shepperd \cite{shepperd1988} & 1988 & Critique of CC & Earlier empirical studies & Argues CC is a proxy for size; no new data \\
+Madi et al. \cite{madi2013} & 2013 & Total and Coupled CC, adding intra- and inter-module coupling & Small-scale evaluation & Not validated on large systems \\
+Landman et al. \cite{landman2016} & 2016 & CC--SLOC correlation for single and aggregated functions & 17.6 M Java methods, 6.3 M C functions & Correlation only; no risk bands or prediction \\
+Ogunrinde and Akinola \cite{ogunrinde2021} & 2021 & Multi-language CC tool with risk levels & Tool evaluation & No statistical or machine-learning analysis \\
+De Silva et al. \cite{desilva2023} & 2023 & Pearson correlation of CC with lines of code and MI (Radon) & 10 Python programs & Program level only ($n$ = 10); size not controlled \\
+Odeh et al. \cite{odeh2024} & 2024 & Multinomial Naive Bayes on character bigrams & 3,598 curated Java, Python and C++ samples & One classifier and one split; no counting baseline \\
+Thathsarani \cite{thathsarani2024}; Buddhadasa \cite{buddhadasa2024} & 2024 & Enhanced CC variants with statement, input and output counts & Small datasets & Limited empirical validation \\
+Kataieva and Nemec \cite{kataieva2025} & 2025 & CC with RCI and IC to detect code smells & Object-oriented systems & Object-oriented code only \\
+Al-Fawareh and Al-Shdaifat \cite{alfawareh2025} & 2025 & Static metrics of AI-generated vs. human-written code & Few case studies & Small sample \\
+Esposito et al. \cite{esposito2025} & 2025 & CC vs. cognitive complexity as predictors of understandability & 216 developers rating 12 Java classes & Understandability, not risk; CC weakens once size is controlled \\
+Peters et al. \cite{peters2012,peters2013} & 2012--13 & Privacy-preserving sharing of defect data (MORPH, LACE) & Cross-company defect datasets & Defect data only; no synthetic copy of complexity metrics \\
+This study & 2026 & Correlation at three levels with size control; six classifiers with significance tests; text-model replication; synthetic twin & 50,434 functions from 16 open-source JavaScript and PHP projects & --- \\
+\bottomrule
+\end{tabular*}
+\end{table*}
 
 \section{Study Design}
 Fig.~\ref{fig:pipeline} summarises the study. All steps are implemented in the accompanying repository and run with one command; the random seed is fixed at 42.
@@ -505,6 +539,13 @@ The dataset, the analysis code and the scripts that produce every table and figu
 \bibitem{peters2013} F. Peters, T. Menzies, L. Gong, and H. Zhang, ``Balancing privacy and utility in cross-company defect prediction,'' \emph{IEEE Trans. Softw. Eng.}, vol. 39, no. 8, pp. 1054--1068, Aug. 2013, doi: 10.1109/TSE.2013.6.
 \bibitem{lizard} T. Yin, ``Lizard: An extensible cyclomatic complexity analyzer,'' version 1.26.1, GitHub. [Online]. Available: \protect\url{https://github.com/terryyin/lizard}
 \bibitem{campbell2018} G. A. Campbell, ``Cognitive complexity: An overview and evaluation,'' in \emph{Proc. Int. Conf. Tech. Debt (TechDebt)}, 2018, pp. 57--58, doi: 10.1145/3194164.3194186.
+\bibitem{madi2013} A. Madi, O. K. Zein, and S. Kadry, ``On the improvement of cyclomatic complexity metric,'' \emph{Int. J. Softw. Eng. Appl.}, vol. 7, no. 2, pp. 67--82, 2013.
+\bibitem{thathsarani2024} N. N. Thathsarani, ``A comprehensive software complexity metric based on cyclomatic complexity,'' in \emph{Proc. 4th Int. Conf. Sci. Inf. Technol. Smart Admin. (ICSINTESA)}, 2024, pp. 90--95.
+\bibitem{buddhadasa2024} L. Buddhadasa, ``An improved software complexity metric based on cyclomatic complexity,'' in \emph{Proc. 8th Int. Conf. Bus. Inf. Manage. (ICBIM)}, 2024. \authnote{add pages and DOI.}
+\bibitem{kataieva2025} Y. Kataieva and M. Nemec, ``Determining software quality using code analysis metrics,'' in \emph{Proc. 29th Int. Conf. Inf. Technol. (IT)}, 2025. \authnote{add pages and DOI.}
+\bibitem{esposito2025} M. Esposito, A. Janes, T. Kilamo, and V. Lenarduzzi, ``Early career developers' perceptions of code understandability: A study of complexity metrics,'' \emph{IEEE Access}, vol. 13, pp. 135027--135042, 2025, doi: 10.1109/ACCESS.2025.3585777.
+\bibitem{ogunrinde2021} M. Ogunrinde and O. Akinola, ``A multilanguage complexity measurement tool for code quality assessment of software using cyclomatic complexity approach,'' \emph{J. Natural Sci. Eng. Technol.}, vol. 20, no. 1, pp. 24--36, 2021.
+\bibitem{alfawareh2025} H. Al-Fawareh and H. M. Al-Shdaifat, ``Investigating AI-generated code on the impact on software efficiency code quality factor,'' in \emph{Sustainable Data Management: Navigating Big Data, Communication Technology, and Business Digital Leadership}, vol. 1. Cham, Switzerland: Springer, 2025, pp. 89--97. \authnote{add the editors.}
 \bibitem{halstead1977} M. H. Halstead, \emph{Elements of Software Science}. New York, NY, USA: Elsevier North-Holland, 1977.
 \bibitem{oman1992} P. Oman and J. Hagemeister, ``Metrics for assessing a software system's maintainability,'' in \emph{Proc. Conf. Softw. Maintenance (ICSM)}, 1992, pp. 337--344, doi: 10.1109/ICSM.1992.242525.
 \bibitem{coleman1994} D. Coleman, D. Ash, B. Lowther, and P. Oman, ``Using metrics to evaluate software system maintainability,'' \emph{Computer}, vol. 27, no. 8, pp. 44--49, Aug. 1994, doi: 10.1109/2.303623.
@@ -514,6 +555,10 @@ The dataset, the analysis code and the scripts that produce every table and figu
 \bibitem{lessmann2008} S. Lessmann, B. Baesens, C. Mues, and S. Pietsch, ``Benchmarking classification models for software defect prediction: A proposed framework and novel findings,'' \emph{IEEE Trans. Softw. Eng.}, vol. 34, no. 4, pp. 485--496, Jul./Aug. 2008, doi: 10.1109/TSE.2008.35.
 \bibitem{ghotra2015} B. Ghotra, S. McIntosh, and A. E. Hassan, ``Revisiting the impact of classification techniques on the performance of defect prediction models,'' in \emph{Proc. 37th IEEE/ACM Int. Conf. Softw. Eng. (ICSE)}, 2015, pp. 789--800, doi: 10.1109/ICSE.2015.91.
 \bibitem{tantithamthavorn2019} C. Tantithamthavorn, S. McIntosh, A. E. Hassan, and K. Matsumoto, ``The impact of automated parameter optimization on defect prediction models,'' \emph{IEEE Trans. Softw. Eng.}, vol. 45, no. 7, pp. 683--711, Jul. 2019, doi: 10.1109/TSE.2018.2794977.
+\bibitem{ali2024} M. Ali, T. Mazhar, A. Al-Rasheed, T. Shahzad, Y. Y. Ghadi, and M. A. Khan, ``Enhancing software defect prediction: A framework with improved feature selection and ensemble machine learning,'' \emph{PeerJ Comput. Sci.}, vol. 10, Art. no. e1860, Feb. 2024, doi: 10.7717/peerj-cs.1860.
+\bibitem{li2025} T. Li, Z. Wang, and P. Shi, ``Within-project and cross-project defect prediction based on model averaging,'' \emph{Sci. Rep.}, vol. 15, Feb. 2025, doi: 10.1038/s41598-025-90832-4. \authnote{add the article number.}
+\bibitem{abdu2024} A. Abdu et al., ``Semantic and traditional feature fusion for software defect prediction using hybrid deep learning model,'' \emph{Sci. Rep.}, vol. 14, Art. no. 14771, Jul. 2024, doi: 10.1038/s41598-024-65639-4.
+\bibitem{cernau2025} L. D. Cernau, L. Diosan, and C. Serban, ``Unveiling hybrid cyclomatic complexity: A comprehensive analysis and evaluation as an integral feature in automatic defect prediction models,'' 2025, arXiv:2504.00477.
 \bibitem{strobl2007} C. Strobl, A.-L. Boulesteix, A. Zeileis, and T. Hothorn, ``Bias in random forest variable importance measures: Illustrations, sources and a solution,'' \emph{BMC Bioinformatics}, vol. 8, Art. no. 25, Jan. 2007, doi: 10.1186/1471-2105-8-25.
 \bibitem{jiarpakdee2021} J. Jiarpakdee, C. Tantithamthavorn, and A. E. Hassan, ``The impact of correlated metrics on the interpretation of defect models,'' \emph{IEEE Trans. Softw. Eng.}, vol. 47, no. 2, pp. 320--331, Feb. 2021, doi: 10.1109/TSE.2019.2891758.
 \bibitem{nelsen2006} R. B. Nelsen, \emph{An Introduction to Copulas}, 2nd ed. New York, NY, USA: Springer, 2006.
