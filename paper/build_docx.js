@@ -81,7 +81,7 @@ function table(b) {
   const total = b.widths.reduce((a, x) => a + x, 0);
   const widths = b.widths.map((x) => Math.floor(W * x / total));
   widths[widths.length - 1] += W - widths.reduce((a, x) => a + x, 0);
-  const align = b.cols.replace(/[^lcr]/g, "").split("");
+  const align = (b.align || b.cols.replace(/[^lcr]/g, "")).split("");
   const out = [
     new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 160, after: 0 },
       children: [plain(`TABLE ${b.num}`, 16)] }),
