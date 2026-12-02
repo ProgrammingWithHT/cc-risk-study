@@ -1,0 +1,22 @@
+# cloned repositories, function source text and other regenerable intermediates
+data/interim/
+# private metrics must never be committed
+private*/
+*private*.csv
+# Python / tooling
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+# LaTeX build products
+paper/latex/*.aux
+paper/latex/*.log
+paper/latex/*.out
+paper/latex/*.bbl
+paper/latex/*.blg
+paper/latex/*.synctex.gz
+.DS_Store
+paper/build/
+paper/word/preview/

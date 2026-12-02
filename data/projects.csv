@@ -1,0 +1,17 @@
+project,repo,version,commit,language,domain,license,files_analysed,files_skipped_generated,functions_raw,kloc,functions
+express,expressjs/express,v5.3.0,cf6722bf89a86905281d9160b6482e08166b5ef0,JavaScript,Web framework,MIT,7,0,109,1.1,109
+lodash,lodash/lodash,4.18.1,cb0b9b9212521c08e3eafe7c8cb0af1b42b6649e,JavaScript,Utility library,MIT,1,0,692,6.0,692
+moment,moment/moment,2.31.0,15b45d48a176312e8f34143c5a800090abf4787f,JavaScript,Date library,MIT,109,0,369,5.5,368
+webpack,webpack/webpack,v5.113.0,e9f0c9b25456ae5d80739ba7f498ae5b623ca194,JavaScript,Build tool,MIT,817,12,14136,227.5,13380
+eslint,eslint/eslint,v10.16.0,e369c141c215a3a2a981bad443c3c0199bc6c0a5,JavaScript,Static analysis,MIT,389,1,4124,63.7,3965
+knex,knex/knex,3.3.0,e25d54bcb707714a17f5a5744eba5c4246bb4d1d,JavaScript,SQL query builder,MIT,145,1,2065,17.9,1894
+sequelize,sequelize/sequelize,v6.37.8,cb7f99ad05de56137672ab95586359ff6ceba004,JavaScript,ORM,MIT,80,1,1757,21.3,1559
+jquery,jquery/jquery,4.1.0,d81ebb2fb820cd15a3c195af5e0ca658eb1cee7c,JavaScript,DOM library,MIT,138,0,575,6.8,573
+laravel,laravel/framework,v13.45.0,d511e1f6376ba37d2de4bd30cefc4acbd1b800ea,PHP,Web framework,MIT,1754,7,13098,129.4,12355
+composer,composer/composer,2.11.3,e4a580d4d41edb0eb5a470f441c9780ba49df75f,PHP,Dependency manager,MIT,321,0,2584,49.9,2501
+guzzle,guzzle/guzzle,8.6.2,d55f64afcb060d98a911f6c078e87059092f2aea,PHP,HTTP client,MIT,76,0,716,12.9,672
+monolog,Seldaek/monolog,3.13.0,1f5f55bb4a9a230ff6d8a4ceccea31d10b0142ac,PHP,Logging library,MIT,123,0,701,8.5,659
+phpmailer,PHPMailer/PHPMailer,v7.3.0,d99b27ac13b658d8e3639b112f9153d57a57a552,PHP,E-mail library,LGPL-2.1,7,0,201,4.4,201
+wordpress,WordPress/WordPress,7.1.5,7be93a9688cfcac7ea1c3ff00ad970ed8a47849b,PHP,CMS application,GPL-2.0-or-later,804,4,8252,247.7,8120
+codeigniter,codeigniter4/CodeIgniter4,v4.7.6,37bf5856b8bbfa05cfd7feb9d9a5c6cf0ba20ff7,PHP,Web framework,MIT,447,1,3228,49.0,3164
+slim,slimphp/Slim,4.16.0,74fd3afe697f34fdc860e78c67ec415e4984250e,PHP,Micro-framework,MIT,72,0,229,3.1,222

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code or dataset, please cite it as below."
+title: "cc-risk-study: cyclomatic complexity, size and risk in JavaScript and PHP"
+version: 1.0.0
+date-released: 2026-12-02
+license: MIT
+type: software
+repository-code: "https://github.com/ProgrammingWithHT/cc-risk-study"
+authors:
+  - name: "Chaudhary et al. (replace with the full author list before release)"
+keywords:
+  - cyclomatic complexity
+  - software metrics
+  - machine learning
+  - synthetic data
+  - JavaScript
+  - PHP

@@ -1,0 +1,9 @@
+{
+  "partial_spearman_cc_mi_given_size": 0.04164650427029405,
+  "partial_spearman_cc_nloc_given_tokens": 0.08704328697687905,
+  "spearman_cc_vs_mi_without_cc_term": -0.553297665472949,
+  "share_variance_cc_explained_by_best_size_metric": 0.7079472016128892,
+  "n_functions": 50434,
+  "n_files": 4570,
+  "n_projects": 16
+}

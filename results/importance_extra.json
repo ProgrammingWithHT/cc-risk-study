@@ -1,0 +1,32 @@
+{
+  "heldout_macro_f1": 0.7383132328214632,
+  "grouped_size_permutation_drop": 0.4061573831524625,
+  "grouped_size_permutation_sd": 0.004084184002846269,
+  "cv_macro_f1_full": 0.735184248677023,
+  "cv_macro_f1_full_sd": 0.015550577900751745,
+  "cv_macro_f1_reduced_nloc_param_lang": 0.6612546034496269,
+  "cv_macro_f1_reduced_sd": 0.012605185201316305,
+  "cv_macro_f1_token_count_only": 0.681647365719934,
+  "kendall_tau": {
+    "spearman_rho_vs_impurity_importance": 0.9999999999999999,
+    "spearman_rho_vs_permutation_importance": 0.7999999999999999,
+    "impurity_importance_vs_permutation_importance": 0.7999999999999999
+  },
+  "size_metric_spearman": {
+    "nloc": {
+      "nloc": 1.0,
+      "token_count": 0.942,
+      "length": 0.96
+    },
+    "token_count": {
+      "nloc": 0.942,
+      "token_count": 1.0,
+      "length": 0.914
+    },
+    "length": {
+      "nloc": 0.96,
+      "token_count": 0.914,
+      "length": 1.0
+    }
+  }
+}
