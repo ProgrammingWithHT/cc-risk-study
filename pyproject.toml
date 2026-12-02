@@ -9,6 +9,11 @@ description = "Cyclomatic complexity, size and risk in JavaScript and PHP: corre
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
+authors = [
+    { name = "Hamza Tahir Chaudhary", email = "hamzach363@gmail.com" },
+    { name = "Rimsha Afzal" },
+    { name = "Muhammad Shoaib" },
+]
 dependencies = [
     "lizard>=1.17",
     "pandas>=2.0",
