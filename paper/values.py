@@ -61,6 +61,7 @@ def compute_values() -> dict:
              ccn_median=f"{ds['ccn_median']:.0f}")
 
     v["pct_cc1"] = pct((df["ccn"] == 1).mean())
+    v["pct_cc50"] = pct((df["ccn"] > 50).mean())
     mh = df["risk"].ne("Low").groupby(df["language"]).mean()
     v.update(js_medhigh=pct(mh["JavaScript"]), php_medhigh=pct(mh["PHP"]))
     dens = (10 * df["ccn"] / df["nloc"]).groupby(df["language"]).median()
