@@ -10,4 +10,4 @@
 Requirements: Python with pandas, pandoc, Node.js with `docx`, and pdflatex for the PDF.
 
 To submit with LaTeX, upload the `latex/` folder (main.tex, IEEEtran.cls, figures/).
-Red `[AUTHORS: ...]` notes mark details only the authors can supply.
+Red `[AUTHOR: ...]` notes mark details only the author can supply.

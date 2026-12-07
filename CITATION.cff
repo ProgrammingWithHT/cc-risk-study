@@ -9,13 +9,7 @@ repository-code: "https://github.com/ProgrammingWithHT/cc-risk-study"
 authors:
   - family-names: Chaudhary
     given-names: Hamza Tahir
-    email: hamzach363@gmail.com
-    affiliation: "Department of Computer Science, University of Engineering and Technology, Lahore, Pakistan"
-  - family-names: Afzal
-    given-names: Rimsha
-    affiliation: "Department of Computer Science, University of Engineering and Technology, Lahore, Pakistan"
-  - family-names: Shoaib
-    given-names: Muhammad
+    email: hamzach3163@gmail.com
     affiliation: "Department of Computer Science, University of Engineering and Technology, Lahore, Pakistan"
 keywords:
   - cyclomatic complexity

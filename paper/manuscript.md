@@ -1,9 +1,9 @@
 ---
 title: Cyclomatic Complexity Risk in JavaScript and PHP: A Reproducible Correlation and Machine-Learning Study With a Privacy-Preserving Synthetic Twin
-authors: Hamza Tahir Chaudhary, Rimsha Afzal, Muhammad Shoaib
-affiliation: (Corresponding author: Hamza Tahir Chaudhary.) The authors are with the Department of Computer Science, University of Engineering and Technology, Lahore, Pakistan (e-mail: hamzach363@gmail.com). [AUTHORS: add the co-authors' e-mail addresses and ORCID iDs if the journal asks for them.]
+authors: Hamza Tahir Chaudhary
+affiliation: H. T. Chaudhary is with the Department of Computer Science, University of Engineering and Technology, Lahore, Pakistan (e-mail: hamzach3163@gmail.com). [AUTHOR: add your ORCID iD if the journal asks for it.]
 thanks: Data and code: {{repo_url}}.
-running: Chaudhary et al.: Cyclomatic Complexity Risk in JavaScript and PHP
+running: Chaudhary: Cyclomatic Complexity Risk in JavaScript and PHP
 ---
 
 ::: abstract
@@ -296,7 +296,7 @@ We revisited the relationship between cyclomatic complexity, size and risk with 
 
 # *Acknowledgment*
 
-The authors used Claude (Anthropic), an AI assistant, to help write the analysis code in the accompanying repository, to draft and edit the text of Sections I–VI and to prepare the figures and tables, working from the authors' instructions and the outputs of that code. The authors reviewed, verified and revised all AI-assisted material and take full responsibility for the content of this article. [AUTHORS: check that this statement describes your own use of AI tools accurately; IEEE requires the disclosure.]
+The author used Claude (Anthropic), an AI assistant, to help write the analysis code in the accompanying repository, to draft and edit the text of Sections I–VI and to prepare the figures and tables, working from the author's instructions and the outputs of that code. The author reviewed, verified and revised all AI-assisted material and takes full responsibility for the content of this article. [AUTHOR: check that this statement describes your own use of AI tools accurately; IEEE requires the disclosure.]
 
 # *Data Availability*
 
@@ -314,7 +314,7 @@ The dataset, the analysis code and the scripts that produce every table and figu
 [@herraiz2010]: I. Herraiz and A. E. Hassan, “Beyond lines of code: Do we need more complexity metrics?” in *Making Software: What Really Works, and Why We Believe It*, A. Oram and G. Wilson, Eds. Sebastopol, CA, USA: O’Reilly, 2010, pp. 125–141.
 [@gil2017]: Y. Gil and G. Lalouche, “On the correlation between size and metric validity,” *Empirical Softw. Eng.*, vol. 22, no. 5, pp. 2585–2611, 2017, doi: 10.1007/s10664-017-9513-5.
 [@landman2016]: D. Landman, A. Serebrenik, E. Bouwers, and J. J. Vinju, “Empirical analysis of the relationship between CC and SLOC in a large corpus of Java methods and C functions,” *J. Softw. Evol. Process*, vol. 28, no. 7, pp. 589–618, Jul. 2016, doi: 10.1002/smr.1760.
-[@desilva2023]: D. I. De Silva, S. M. D. T. H. Dias, M. E. Katipearachchi, and B. L. O. Sachethana, “The relationship between code complexity and software quality: An empirical study,” 2023. [AUTHORS: add the venue, pages and DOI of this base paper.]
+[@desilva2023]: D. I. De Silva, S. M. D. T. H. Dias, M. E. Katipearachchi, and B. L. O. Sachethana, “The relationship between code complexity and software quality: An empirical study,” 2023. [AUTHOR: add the venue, pages and DOI of this base paper.]
 [@odeh2024]: A. H. Odeh, M. Odeh, H. Odeh, and N. Odeh, “Measuring cyclomatic complexity of source code using machine learning,” *Rev. Intell. Artif.*, vol. 38, no. 1, pp. 183–191, Feb. 2024, doi: 10.18280/ria.380118.
 [@peters2012]: F. Peters and T. Menzies, “Privacy and utility for defect prediction: Experiments with MORPH,” in *Proc. 34th Int. Conf. Softw. Eng. (ICSE)*, 2012, pp. 189–199, doi: 10.1109/ICSE.2012.6227194.
 [@peters2013]: F. Peters, T. Menzies, L. Gong, and H. Zhang, “Balancing privacy and utility in cross-company defect prediction,” *IEEE Trans. Softw. Eng.*, vol. 39, no. 8, pp. 1054–1068, Aug. 2013, doi: 10.1109/TSE.2013.6.
@@ -349,11 +349,11 @@ The dataset, the analysis code and the scripts that produce every table and figu
 [@dietterich1998]: T. G. Dietterich, “Approximate statistical tests for comparing supervised classification learning algorithms,” *Neural Comput.*, vol. 10, no. 7, pp. 1895–1923, 1998, doi: 10.1162/089976698300017197.
 [@madi2013]: A. Madi, O. K. Zein, and S. Kadry, “On the improvement of cyclomatic complexity metric,” *Int. J. Softw. Eng. Appl.*, vol. 7, no. 2, pp. 67–82, 2013.
 [@thathsarani2024]: N. N. Thathsarani, “A comprehensive software complexity metric based on cyclomatic complexity,” in *Proc. 4th Int. Conf. Sci. Inf. Technol. Smart Admin. (ICSINTESA)*, 2024, pp. 90–95.
-[@buddhadasa2024]: L. Buddhadasa, “An improved software complexity metric based on cyclomatic complexity,” in *Proc. 8th Int. Conf. Bus. Inf. Manage. (ICBIM)*, 2024. [AUTHORS: add pages and DOI.]
-[@kataieva2025]: Y. Kataieva and M. Nemec, “Determining software quality using code analysis metrics,” in *Proc. 29th Int. Conf. Inf. Technol. (IT)*, 2025. [AUTHORS: add pages and DOI.]
+[@buddhadasa2024]: L. Buddhadasa, “An improved software complexity metric based on cyclomatic complexity,” in *Proc. 8th Int. Conf. Bus. Inf. Manage. (ICBIM)*, 2024. [AUTHOR: add pages and DOI.]
+[@kataieva2025]: Y. Kataieva and M. Nemec, “Determining software quality using code analysis metrics,” in *Proc. 29th Int. Conf. Inf. Technol. (IT)*, 2025. [AUTHOR: add pages and DOI.]
 [@esposito2025]: M. Esposito, A. Janes, T. Kilamo, and V. Lenarduzzi, “Early career developers’ perceptions of code understandability: A study of complexity metrics,” *IEEE Access*, vol. 13, pp. 135027–135042, 2025, doi: 10.1109/ACCESS.2025.3585777.
 [@ogunrinde2021]: M. Ogunrinde and O. Akinola, “A multilanguage complexity measurement tool for code quality assessment of software using cyclomatic complexity approach,” *J. Natural Sci. Eng. Technol.*, vol. 20, no. 1, pp. 24–36, 2021.
-[@alfawareh2025]: H. Al-Fawareh and H. M. Al-Shdaifat, “Investigating AI-generated code on the impact on software efficiency code quality factor,” in *Sustainable Data Management: Navigating Big Data, Communication Technology, and Business Digital Leadership*, vol. 1. Cham, Switzerland: Springer, 2025, pp. 89–97. [AUTHORS: add the editors.]
+[@alfawareh2025]: H. Al-Fawareh and H. M. Al-Shdaifat, “Investigating AI-generated code on the impact on software efficiency code quality factor,” in *Sustainable Data Management: Navigating Big Data, Communication Technology, and Business Digital Leadership*, vol. 1. Cham, Switzerland: Springer, 2025, pp. 89–97. [AUTHOR: add the editors.]
 [@ali2024]: M. Ali, T. Mazhar, A. Al-Rasheed, T. Shahzad, Y. Y. Ghadi, and M. A. Khan, “Enhancing software defect prediction: A framework with improved feature selection and ensemble machine learning,” *PeerJ Comput. Sci.*, vol. 10, Art. no. e1860, Feb. 2024, doi: 10.7717/peerj-cs.1860.
 [@li2025]: T. Li, Z. Wang, and P. Shi, “Within-project and cross-project defect prediction based on model averaging,” *Sci. Rep.*, vol. 15, Art. no. 6390, Feb. 2025, doi: 10.1038/s41598-025-90832-4.
 [@abdu2024]: A. Abdu et al., “Semantic and traditional feature fusion for software defect prediction using hybrid deep learning model,” *Sci. Rep.*, vol. 14, Art. no. 14771, Jul. 2024, doi: 10.1038/s41598-024-65639-4.

@@ -255,7 +255,7 @@ INLINE = re.compile(
     r"|(?P<ital>(?<![\w*])\*(?P<it>[^*\s][^*]*?)\*(?![\w*]))"
     r"|(?P<code>`(?P<ct>[^`]+)`)"
     r"|(?P<url>https?://[^\s)]+[^\s).,;])"
-    r"|(?P<note>\[AUTHORS:\s*(?P<nt>[^\]]*)\])"
+    r"|(?P<note>\[AUTHORS?:\s*(?P<nt>[^\]]*)\])"
 )
 
 UNI_TEX = {"\u2013": "--", "\u2014": "---", "\u2212": "$-$", "\u2264": "$\\leq$", "\u2265": "$\\geq$",
@@ -423,7 +423,7 @@ def to_runs(text: str, doc: dict, style: dict | None = None) -> list[dict]:
         elif m.group("url"):
             out.append({"t": m.group("url"), **style})
         elif m.group("note"):
-            out.append({"t": "[AUTHORS: ", **style, "b": 1, "red": 1})
+            out.append({"t": "[AUTHOR: ", **style, "b": 1, "red": 1})
             out += [{**r, "b": 1, "red": 1} for r in to_runs(m.group("nt"), doc, style)]
             out.append({"t": "]", **style, "b": 1, "red": 1})
         pos = m.end()
@@ -458,7 +458,7 @@ PREAMBLE = r"""\documentclass[journal]{IEEEtran}
 \usepackage{tabularx}
 \usepackage{xcolor}
 \usepackage{url}
-\newcommand{\authnote}[1]{\textcolor{red}{\textbf{[AUTHORS: #1]}}}
+\newcommand{\authnote}[1]{\textcolor{red}{\textbf{[AUTHOR: #1]}}}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \hyphenation{Java-Script Word-Press Code-Igniter web-pack Seq-uel-ize Lar-a-vel}
 \begin{document}
