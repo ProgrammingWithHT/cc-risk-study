@@ -9,15 +9,15 @@
 \usepackage{tabularx}
 \usepackage{xcolor}
 \usepackage{url}
-\newcommand{\authnote}[1]{\textcolor{red}{\textbf{[AUTHORS: #1]}}}
+\newcommand{\authnote}[1]{\textcolor{red}{\textbf{[AUTHOR: #1]}}}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \hyphenation{Java-Script Word-Press Code-Igniter web-pack Seq-uel-ize Lar-a-vel}
 \begin{document}
 \title{Cyclomatic Complexity Risk in JavaScript and PHP: A Reproducible Correlation and Machine-Learning Study With a Privacy-Preserving Synthetic Twin}
-\author{Hamza Tahir Chaudhary, Rimsha Afzal, and Muhammad Shoaib%
-\thanks{(Corresponding author: Hamza Tahir Chaudhary.) The authors are with the Department of Computer Science, University of Engineering and Technology, Lahore, Pakistan (e-mail: hamzach363@gmail.com). \authnote{add the co-authors' e-mail addresses and ORCID iDs if the journal asks for them.}}%
+\author{Hamza Tahir Chaudhary%
+\thanks{H. T. Chaudhary is with the Department of Computer Science, University of Engineering and Technology, Lahore, Pakistan (e-mail: hamzach3163@gmail.com). \authnote{add your ORCID iD if the journal asks for it.}}%
 \thanks{Data and code: \protect\url{https://github.com/ProgrammingWithHT/cc-risk-study}.}}
-\markboth{Chaudhary et al.: Cyclomatic Complexity Risk in JavaScript and PHP}{Chaudhary et al.: Cyclomatic Complexity Risk in JavaScript and PHP}
+\markboth{Chaudhary: Cyclomatic Complexity Risk in JavaScript and PHP}{Chaudhary: Cyclomatic Complexity Risk in JavaScript and PHP}
 \maketitle
 \begin{abstract}
 Cyclomatic complexity (CC) is widely used to flag code that is hard to test, but it is often suspected of being a proxy for size. Two recent studies illustrate the tension: one reported a correlation of 0.98 between CC and lines of code in ten Python programs, and another reported 97.3\% accuracy for a Naive Bayes model that estimates CC from character bigrams. We revisit both designs on 50,434 functions from 16 open-source JavaScript and PHP projects and add a synthetic twin that lets proprietary metrics be shared without disclosing them. The near-perfect correlation appears only after aggregation: CC correlates with non-comment lines at $r$ = 0.778 for functions but 0.974 for files and 0.973 for projects. Its association with the Maintainability Index ($\rho$ = $-$0.576) almost vanishes once size is held constant (partial $\rho$ = 0.042). The best of six classifiers assigns the Low, Medium and High risk bands with 95.5\% accuracy, only 2.8 points above always predicting Low; macro-F1 (0.75, gradient boosting) exposes the Medium band, where the strongest models reach a recall of only 0.46--0.52. The bigram model reaches 16.6\% accuracy on a balanced CC1--CC10 sample, whereas counting decision keywords reproduces CC for 92.1\% of functions. A risk-stratified Gaussian-copula twin preserved distributions, correlations and predictive utility (macro-F1 0.74 versus 0.73) without copying records. Data and code are openly available.
@@ -519,7 +519,7 @@ We revisited the relationship between cyclomatic complexity, size and risk with 
 
 
 \section*{Acknowledgment}
-The authors used Claude (Anthropic), an AI assistant, to help write the analysis code in the accompanying repository, to draft and edit the text of Sections I--VI and to prepare the figures and tables, working from the authors' instructions and the outputs of that code. The authors reviewed, verified and revised all AI-assisted material and take full responsibility for the content of this article. \authnote{check that this statement describes your own use of AI tools accurately; IEEE requires the disclosure.}
+The author used Claude (Anthropic), an AI assistant, to help write the analysis code in the accompanying repository, to draft and edit the text of Sections I--VI and to prepare the figures and tables, working from the author's instructions and the outputs of that code. The author reviewed, verified and revised all AI-assisted material and takes full responsibility for the content of this article. \authnote{check that this statement describes your own use of AI tools accurately; IEEE requires the disclosure.}
 
 
 \section*{Data Availability}

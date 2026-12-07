@@ -34,5 +34,5 @@ research questions and rebuilds the evidence so that every number can be checked
 * Every number is generated from `results/summary.json`; tables are built from the result files.
 * Threats to validity cover construct, internal, external and conclusion validity and privacy.
 * IEEE two-column LaTeX and Word versions are built from one source (`paper/manuscript.md`).
-* Remaining author tasks are marked in red: co-author e-mail addresses and ORCID iDs, and the
-  venue and DOI of the De Silva et al. base paper.
+* Remaining author tasks are marked in red: the ORCID iD, and the venue and DOI of the De Silva
+  et al. base paper and a few other reference details.

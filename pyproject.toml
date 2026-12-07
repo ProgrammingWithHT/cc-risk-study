@@ -10,9 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [
-    { name = "Hamza Tahir Chaudhary", email = "hamzach363@gmail.com" },
-    { name = "Rimsha Afzal" },
-    { name = "Muhammad Shoaib" },
+    { name = "Hamza Tahir Chaudhary", email = "hamzach3163@gmail.com" },
 ]
 dependencies = [
     "lizard>=1.17",
