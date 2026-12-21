@@ -1,8 +1,9 @@
 import numpy as np
 import pandas as pd
+import pytest
 
 from ccrisk.metrics import risk_level
-from ccrisk.synthetic import GaussianCopulaTwin, fidelity
+from ccrisk.synthetic import GaussianCopulaTwin, fidelity, validate
 
 
 def toy(n=3000, seed=0):
@@ -31,3 +32,33 @@ def test_tails_are_truncated():
     for lang, part in real.groupby("language"):
         sixth_largest = np.sort(part["ccn"].to_numpy())[-6]       # the 5 largest are never reproduced
         assert syn.loc[syn["language"] == lang, "ccn"].max() <= sixth_largest
+
+
+def test_a_language_with_too_few_functions_is_left_out():
+    real = toy()
+    tiny = real[real["language"] == "PHP"].head(12).assign(language="Python")
+    twin = GaussianCopulaTwin().fit(pd.concat([real, tiny], ignore_index=True))
+    syn = twin.sample(5000)
+    assert "Python" not in set(syn["language"]) and twin.skipped_ == {"Python/*": 12}
+    assert abs(syn["language"].value_counts(normalize=True)["PHP"]
+               - real["language"].value_counts(normalize=True)["PHP"]) < 0.03
+
+
+def test_bad_input_is_rejected():
+    real = toy()
+    with pytest.raises(ValueError):
+        GaussianCopulaTwin().fit(real.drop(columns="language"))
+    with pytest.raises(ValueError):
+        GaussianCopulaTwin().fit(real.assign(nloc=-1))
+    with pytest.raises(ValueError):
+        GaussianCopulaTwin().fit(real.head(30))
+    holes = real.copy()
+    holes.loc[:9, "token_count"] = np.nan
+    assert len(GaussianCopulaTwin().fit(holes).sample(100)) == 100
+
+
+def test_validate_runs_when_a_band_has_one_function(tmp_path):
+    real = toy(800)
+    real = pd.concat([real[real["ccn"] <= 20], real[real["ccn"] > 20].head(1)])
+    report = validate(real, out_dir=tmp_path)
+    assert report["n_train"] + report["n_holdout"] == len(real)

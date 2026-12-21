@@ -12,7 +12,9 @@ Method. Each numeric column keeps its empirical marginal distribution; the depen
 columns is modelled with a Gaussian copula (correlation of normal scores), fitted separately
 per language and risk band (Low/Medium/High), so language and class proportions and the
 class-specific relation between size and CC are preserved. A language whose smallest risk band
-has fewer than 50 functions is modelled with one copula for the whole language. The latent
+has fewer than 50 functions is modelled with one copula for the whole language, and a language
+with fewer than 50 functions in total is left out (a report note says so), because so few
+records cannot be synthesised without disclosing them. The latent
 correlations are calibrated so that the Spearman correlations of the synthetic metrics match
 the real ones despite ties in discrete columns. Sampling
 is truncated at the (k+1)-th largest and smallest observed values (k = 5 by default): the k most
@@ -99,10 +101,20 @@ class GaussianCopulaTwin:
         return keys
 
     def fit(self, df: pd.DataFrame) -> "GaussianCopulaTwin":
-        self.groups_ = {}
+        df = check_input(df, self.columns)
+        self.groups_, self.skipped_ = {}, {}
         rng = np.random.default_rng(self.seed + 1)
         keys = self._strata(df)
-        for key, idx in sorted(keys.groupby(keys).groups.items()):
+        strata = sorted(keys.groupby(keys).groups.items())
+        total = sum(len(idx) for key, idx in strata if len(idx) >= self.min_stratum)
+        if total == 0:
+            raise ValueError(f"too few functions for a synthetic twin: every language has fewer than "
+                             f"{self.min_stratum} functions")
+        for key, idx in strata:
+            if len(idx) < self.min_stratum:
+                self.skipped_[f"{key[0]}/{key[1]}"] = len(idx)
+                print(f"note: {key[0]} has only {len(idx)} functions; left out of the twin")
+                continue
             X = df.loc[idx, self.columns].to_numpy(float)
             n = len(X)
             U = (stats.rankdata(X, axis=0) - 0.5) / n
@@ -112,7 +124,7 @@ class GaussianCopulaTwin:
             if self.calibrate:
                 target = np.nan_to_num(stats.spearmanr(X).statistic, nan=0.0)
                 corr = self._calibrate(corr, srt, target, rng)
-            self.groups_[key] = {"n": n, "share": n / len(df), "sorted": srt, "corr": corr}
+            self.groups_[key] = {"n": n, "share": n / total, "sorted": srt, "corr": corr}
         return self
 
     def _quantile(self, col: np.ndarray, u: np.ndarray) -> np.ndarray:
@@ -142,6 +154,23 @@ class GaussianCopulaTwin:
         out = out.astype({c: int for c in self.columns})
         out["risk"] = out["ccn"].map(risk_level)
         return out.sample(frac=1, random_state=self.seed).reset_index(drop=True)
+
+
+def check_input(df: pd.DataFrame, columns=COLUMNS) -> pd.DataFrame:
+    """Reject inputs the generator cannot model faithfully: missing columns, missing or negative
+    values. Rows with a missing value are dropped with a note rather than imputed."""
+    missing = [c for c in list(columns) + ["language"] if c not in df.columns]
+    if missing:
+        raise ValueError(f"input lacks the column(s) {', '.join(missing)}")
+    bad = df[list(columns)].isna().any(axis=1) | df["language"].isna()
+    if bad.any():
+        print(f"note: {int(bad.sum())} rows with missing values dropped")
+        df = df[~bad]
+    if (df[list(columns)] < 0).any().any():
+        raise ValueError("metrics must be non-negative")
+    if (df["ccn"] < 1).any():
+        raise ValueError("cyclomatic complexity must be at least 1")
+    return df
 
 
 # ---------------------------------------------------------------- evaluation
@@ -209,10 +238,12 @@ def validate(df: pd.DataFrame, out_dir: Path | None = None) -> dict:
     Without `out_dir` (the open-source corpus) the outputs go to results/ and data/synthetic/;
     with `out_dir` (e.g. private metrics) everything is written to that folder only.
     """
-    df = df[COLUMNS + ["language"]].copy()
+    df = check_input(df)[COLUMNS + ["language"]].copy()
     df["risk"] = df["ccn"].map(risk_level)
-    train, holdout = train_test_split(df, test_size=0.5, stratify=df["risk"] + df["language"],
-                                      random_state=config.SEED)
+    strata = df["risk"] + df["language"]
+    if strata.value_counts().min() < 2:          # a band with a single function cannot be split
+        strata = df["language"] if df["language"].value_counts().min() >= 2 else None
+    train, holdout = train_test_split(df, test_size=0.5, stratify=strata, random_state=config.SEED)
     synth = GaussianCopulaTwin().fit(train).sample(len(train))
     report = {"n_train": len(train), "n_holdout": len(holdout), "n_synthetic": len(synth),
               "fidelity": fidelity(train, synth), "utility": utility(train, synth, holdout),
@@ -259,12 +290,14 @@ def main(argv=None):
     v.add_argument("--out-dir", help="folder for the report and files (default: results/ for the corpus)")
     a = ap.parse_args(argv)
     if a.cmd == "fit":
-        real = pd.read_csv(a.input)
+        real = check_input(pd.read_csv(a.input))
         real["risk"] = real["ccn"].map(risk_level)
         twin = GaussianCopulaTwin(by_risk=not a.no_risk_strata, min_stratum=a.min_stratum, tail_k=a.tail_k)
         synth = twin.fit(real).sample(a.n or len(real))
         synth.to_csv(a.output, index=False)
-        rep = {"n_real": len(real), "n_synthetic": len(synth), "fidelity": fidelity(real, synth),
+        kept = real[real["language"].isin({g[0] for g in twin.groups_})]
+        rep = {"n_real": len(real), "n_synthetic": len(synth), "left_out": twin.skipped_,
+               "fidelity": fidelity(kept, synth),
                "note": "Run `validate --input <private csv>` locally for utility and privacy checks."}
         Path(a.report).write_text(json.dumps(rep, indent=2))
         print(json.dumps(rep["fidelity"], indent=2))

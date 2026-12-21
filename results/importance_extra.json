@@ -1,16 +1,16 @@
 {
-  "heldout_macro_f1": 0.7383132328214632,
-  "grouped_size_permutation_drop": 0.4061573831524625,
-  "grouped_size_permutation_sd": 0.004084184002846269,
-  "cv_macro_f1_full": 0.735184248677023,
-  "cv_macro_f1_full_sd": 0.015550577900751745,
-  "cv_macro_f1_reduced_nloc_param_lang": 0.6612546034496269,
-  "cv_macro_f1_reduced_sd": 0.012605185201316305,
-  "cv_macro_f1_token_count_only": 0.681647365719934,
+  "heldout_macro_f1": 0.7260872721464775,
+  "grouped_size_permutation_drop": 0.3909054618695756,
+  "grouped_size_permutation_sd": 0.006643267683690005,
+  "cv_macro_f1_full": 0.7377302442471978,
+  "cv_macro_f1_full_sd": 0.01744654566736687,
+  "cv_macro_f1_reduced_nloc_param_lang": 0.6644895291453755,
+  "cv_macro_f1_reduced_sd": 0.02214451557934569,
+  "cv_macro_f1_token_count_only": 0.6862028391405942,
   "kendall_tau": {
     "spearman_rho_vs_impurity_importance": 0.9999999999999999,
-    "spearman_rho_vs_permutation_importance": 0.7999999999999999,
-    "impurity_importance_vs_permutation_importance": 0.7999999999999999
+    "spearman_rho_vs_permutation_importance": 0.6,
+    "impurity_importance_vs_permutation_importance": 0.6
   },
   "size_metric_spearman": {
     "nloc": {

@@ -5,7 +5,7 @@ Reproducible Correlation and Machine-Learning Study With a Privacy-Preserving Sy
 (Hamza Tahir Chaudhary).
 
 The study replaces metrics from proprietary production code, which cannot be shared, with
-50,434 functions from 16 open-source JavaScript and PHP projects pinned to release commits.
+50,461 functions from 16 open-source JavaScript and PHP projects pinned to release commits.
 It replicates two base papers (the correlation design of De Silva et al., 2023, and the
 character-bigram Naive Bayes model of Odeh et al., 2024), compares six classifiers for the SEI
 risk bands, and provides a validated synthetic-twin generator so that private metrics can be
@@ -15,11 +15,11 @@ shared without disclosing them.
 
 | Question | Result |
 |---|---|
-| RQ1: CC vs size | Pearson r between CC and NLOC is 0.778 for functions, 0.974 for files and 0.973 for projects: the ~0.98 of program-level studies is an aggregation effect. CC–MI (Spearman −0.576) drops to 0.042 once size is held constant. |
-| RQ2: classifying Low/Medium/High | Accuracy 95.5% vs 92.7% for always predicting Low. Gradient boosting has the best macro-F1 (0.751) and is significantly ahead of RF, SVM, NB and DT (Friedman/Nemenyi). Medium recall is only 0.46–0.52. |
-| RQ3: importance vs correlation | Same ranking (tokens > NLOC > length); permuting the three size metrics together removes almost all predictive power. |
-| RQ4: Odeh et al. replication | Character-bigram MNB: 16.6% accuracy on a balanced CC1–CC10 sample (reported: 97.3%). Counting decision keywords: 89–93%. |
-| RQ5: synthetic twin | KS distance ≤ 0.02 per metric, Spearman matrices within 0.019, TSTR macro-F1 0.736 vs TRTR 0.732, fewer exact matches than a real holdout (40.4% vs 51.9%). |
+| RQ1: CC vs size | Pearson r between CC and NLOC is 0.778 for functions, 0.974 for files and 0.973 for projects: the ~0.98 of program-level studies is an aggregation effect. CC–MI (Spearman −0.576) drops to 0.045 once size is held constant. |
+| RQ2: classifying Low/Medium/High | Accuracy 95.5% vs 92.7% for always predicting Low. Gradient boosting has the best macro-F1 (0.750); across folds it is significantly ahead of NB and DT, and on a held-out split GB, XGBoost and the SVM each beat the random forest (McNemar). Medium recall is only 0.46–0.51. |
+| RQ3: importance vs correlation | Token count and NLOC lead in every view; permuting the three size metrics together removes almost all predictive power. |
+| RQ4: Odeh et al. replication | Character-bigram MNB: 15.3% accuracy on a balanced CC1–CC10 sample (reported: 97.3%). Counting decision keywords: 92.5–95.1% (exact CC for 94.7% of all functions). |
+| RQ5: synthetic twin | KS distance ≤ 0.02 per metric, Spearman matrices within 0.020, TSTR macro-F1 0.740 vs TRTR 0.732, fewer exact matches than a real holdout (40.5% vs 51.8%). |
 
 Every number in the paper is read from `results/summary.json`, which the pipeline writes.
 
@@ -66,7 +66,7 @@ src/ccrisk/
   synthetic.py              RQ5: stratified Gaussian-copula twin, fidelity/utility/privacy checks
   figures.py, run_all.py    figures and the end-to-end pipeline
 data/
-  functions.csv             50,434 functions x 24 metrics (see docs/DATA_CARD.md)
+  functions.csv             50,461 functions x 25 columns (see docs/DATA_CARD.md)
   files.csv, projects.csv   file-level aggregates; versions, commits and sizes
   synthetic/                synthetic twin of half of the corpus (validation artefact)
 results/                    every table as CSV/JSON, summary.json, figures/ (PDF + PNG)

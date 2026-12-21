@@ -60,6 +60,11 @@ def compute_values() -> dict:
              rule_within1=pct(ds["rule_cc_within_one"]), nloc_median=f"{ds['nloc_median']:.0f}",
              ccn_median=f"{ds['ccn_median']:.0f}")
 
+    v.update(rule_extra_exact=pct(ds["rule_plus_lizard_extra_exact_agreement"]),
+             php_extra_share=pct(ds["share_with_lizard_extra_by_language"]["PHP"]),
+             js_extra_share=pct(ds["share_with_lizard_extra_by_language"]["JavaScript"]),
+             band_moves=n(ds["band_changes_without_lizard_extra"]),
+             rho_cc_nloc_noextra=f(ds["spearman_cc_nloc_without_lizard_extra"]))
     v["pct_cc1"] = pct((df["ccn"] == 1).mean())
     v["pct_cc50"] = pct((df["ccn"] > 50).mean())
     mh = df["risk"].ne("Low").groupby(df["language"]).mean()

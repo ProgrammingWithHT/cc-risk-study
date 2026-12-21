@@ -70,11 +70,15 @@ make private-twin CODE=/path/to/private/code
   per band keeps the band-specific relation between size and CC, which a single copula smooths
   away; on the open-source corpus it raised the macro-F1 of a model trained on synthetic data
   from 0.64 to 0.74 (0.73 when trained on real data). A language whose smallest band has fewer
-  than 50 functions (`--min-stratum`) gets one copula; `--no-risk-strata` turns stratification off.
+  than 50 functions (`--min-stratum`) gets one copula, and a language with fewer than 50 functions
+  in total is left out and listed under `left_out` in the report, because so few records cannot be
+  synthesised without disclosing them; `--no-risk-strata` turns stratification off. Inputs with
+  missing columns, negative values or CC below 1 are rejected, and rows with missing values are
+  dropped with a note.
 * **Calibration.** Discrete metrics have many ties (most functions have CC = 1 or 2), which
   weakens the dependence a copula reproduces. The latent correlations are therefore adjusted
   iteratively until the Spearman correlations of the synthetic sample match the real ones
-  (the NORTA idea); on the corpus the largest difference fell from 0.065 to 0.019.
+  (the NORTA idea); on the corpus the largest difference fell from 0.065 to 0.020.
 * **Constraints.** CC >= 1, NLOC >= 1, tokens >= 1, parameters >= 0 and length >= NLOC; the risk
   label is recomputed from the synthetic CC with the SEI thresholds.
 * **Tail protection.** Sampling is truncated so that the 5 largest and 5 smallest values of

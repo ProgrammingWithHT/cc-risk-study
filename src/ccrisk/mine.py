@@ -28,10 +28,21 @@ import pandas as pd
 import yaml
 
 from . import config
-from .halstead import analyze_source, decision_count
+from .halstead import analyze_source, default_parameters
 from .metrics import maintainability_index, risk_level
 
 MINIFIED_NAME = re.compile(r"(\.min\.js|-min\.js|\.bundle\.js|\.pack\.js)$", re.I)
+
+
+LOCATION = ["project", "file", "start_line", "end_line"]
+
+
+def drop_duplicates(df: pd.DataFrame) -> pd.DataFrame:
+    """Keep one copy of each function whose comment-free, whitespace-normalised source occurs
+    more than once. Functions that Lizard reports at the same location (several callbacks on one
+    line) share their source text but are different functions, so they are all kept."""
+    first = df.groupby("src_hash")[LOCATION].transform("first")
+    return df[(df[LOCATION] == first).all(axis=1)].reset_index(drop=True)
 
 
 def load_projects(selected: list[str] | None = None) -> list[dict]:
@@ -114,6 +125,9 @@ def analyze_file(args: tuple) -> tuple[list[dict], dict | None, list[dict]]:
         if "{" not in src and "=>" not in src:      # abstract/interface declarations without a body
             continue
         lex = analyze_source(src, language)
+        # tokens Lizard counts as decisions although they are not: PHP nullable types and
+        # keyword-named methods, JavaScript default parameter values
+        lizard_extra = lex.lizard_extra + (default_parameters(src) if language == "JavaScript" else 0)
         nloc = max(fn.nloc, 1)
         comment_pct = 100.0 * lex.comment_lines / nloc
         # several functions can start on the same line (e.g. two callbacks), so the id carries
@@ -132,12 +146,12 @@ def analyze_file(args: tuple) -> tuple[list[dict], dict | None, list[dict]]:
             "halstead_volume": round(lex.volume, 3), "halstead_difficulty": round(lex.difficulty, 3),
             "halstead_effort": round(lex.effort, 3), "comment_lines": lex.comment_lines,
             "mi": round(maintainability_index(lex.volume, fn.cyclomatic_complexity, nloc, comment_pct), 3),
-            "decision_tokens": decision_count(lex.code, language),
+            "decision_tokens": lex.decisions, "lizard_extra_tokens": lizard_extra,
             "risk": risk_level(fn.cyclomatic_complexity),
             "src_hash": hashlib.sha1(norm.encode()).hexdigest(),
         })
         sources.append({"id": fid, "code": lex.code})
-    file_lex = analyze_source(text, language)
+    file_lex = analyze_source(text, language, html_first=True)
     file_nloc = max(info.nloc, 1)
     ccn_total = sum(f.cyclomatic_complexity for f in info.function_list)
     file_row = {
@@ -169,7 +183,7 @@ def extract_local(path: str, output: str, jobs: int = 2) -> pd.DataFrame:
         raise SystemExit(f"no JavaScript or PHP functions found under {root}")
     keep = ["language", "file", "function", "nloc", "ccn", "token_count", "parameter_count", "length",
             "halstead_volume", "comment_lines", "mi", "risk"]
-    df = df.drop_duplicates("src_hash")[keep]
+    df = drop_duplicates(df)[keep]
     df.to_csv(output, index=False)
     print(f"{len(df)} functions written to {output} (metrics only, no source code)")
     return df
@@ -207,7 +221,7 @@ def main(argv: list[str] | None = None) -> None:
 
     df = pd.DataFrame(all_rows)
     before = len(df)
-    df = df.drop_duplicates("src_hash", keep="first").reset_index(drop=True)
+    df = drop_duplicates(df)
     kept = set(df["id"])
     proj = pd.DataFrame(project_rows)
     proj["functions"] = proj["project"].map(df["project"].value_counts()).fillna(0).astype(int)

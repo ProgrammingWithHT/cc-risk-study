@@ -53,6 +53,15 @@ def test_php_nullable_type_and_coalesce_are_not_decisions(tmp_path):
     rows, _, _ = mine.analyze_file((str(tmp_path / "a.php"), str(tmp_path), "demo", "PHP"))
     (row,) = rows
     assert row["decision_tokens"] == 4           # if, &&, foreach, if
+    assert row["lizard_extra_tokens"] == 1       # Lizard also counts the ? of ?array
+    assert row["ccn"] == row["decision_tokens"] + row["lizard_extra_tokens"] + 1
+
+
+def test_functions_on_one_line_are_not_treated_as_duplicates():
+    df = pd.DataFrame({"project": "p", "file": ["a.js", "a.js", "b.js", "a.js"],
+                       "start_line": [3, 3, 9, 5], "end_line": [3, 3, 9, 5],
+                       "src_hash": ["h", "h", "h", "k"], "id": list("wxyz")})
+    assert list(mine.drop_duplicates(df)["id"]) == ["w", "x", "z"]   # the copy in b.js goes
 
 
 def test_extract_local_writes_metrics_without_source(tmp_path):
