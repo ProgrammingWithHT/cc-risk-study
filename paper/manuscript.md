@@ -296,7 +296,7 @@ This study revisited the relation between cyclomatic complexity, size and risk o
 
 # *Acknowledgment*
 
-The authors used Claude (Anthropic), an AI assistant, to help write the analysis code in the accompanying repository, to draft and edit the text of Sections I–VI and to prepare the figures and tables, working from the authors' instructions and the outputs of that code. The authors reviewed, verified and revised all AI-assisted material and take full responsibility for the content of this article. [AUTHOR: keep this statement (journals require it); both authors must check every section before submission.]
+The authors used Claude (Anthropic) to help write the analysis code and to draft and edit the manuscript, including its figures and tables; they reviewed and verified all of this material and take full responsibility for the content.
 
 # *Data Availability*
 

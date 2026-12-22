@@ -90,3 +90,5 @@ OpenAlex, Semantic Scholar, dblp) or the authors' own pages. All 54 exist. Corre
 * **Clickable links.** In the PDF and the Word file every DOI, arXiv ID and URL is now a link
   (`https://doi.org/...`), so readers no longer have to copy identifiers by hand.
 * Three repeated sentences were shortened so the paper stays at 12 pages.
+* The AI-use statement in the Acknowledgment is now a single sentence, and its author note was
+  removed.
