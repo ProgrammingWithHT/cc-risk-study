@@ -70,3 +70,23 @@ research questions and rebuilds the evidence so that every number can be checked
   and corresponding author. The AI-use statement now speaks for both authors.
 * Added: a funding statement, the software versions used, an ethics sentence (public code only,
   no human participants) and the per-class F1 of the best model.
+
+## December 2026: reference check
+
+Every one of the 54 references was checked against the publisher, an indexing service (Crossref,
+OpenAlex, Semantic Scholar, dblp) or the authors' own pages. All 54 exist. Corrections:
+
+* **Authors.** De Silva et al. (2023) has six authors; P. Y. C. Perera and T. D. D. H. Jayasuriya
+  were missing. Ogunrinde and Akinola now have full initials (M. A., O. S.); Němec is spelled
+  with its háček. The SEI C4 handbook now lists the authors given by the SEI library.
+* **Details.** Kataieva and Němec (2025): pages 1–4 and DOI added, so the author note is gone.
+  The CISQ report date is given as 2022 (its press release is dated 6 Dec. 2022). Madi et al.
+  is in the *Int. J. Softw. Eng. Its Appl.* (SERSC), not the similarly named IJSEA.
+* **Links.** DOIs added where they exist (NIST SP 500-235, Fenton and Bieman, Nelsen,
+  ICSINTESA 2024, ICBIM 2024, IT 2025, the Springer chapter); stable URLs added for the
+  references without a DOI (CISQ, USENIX, JMLR, eArticle, FUNAAB, ResearchGate).
+* **Checked and kept.** Dwork and Roth: pages 211–407 as printed in the monograph (Crossref
+  lists 211–487, which is its own error).
+* **Clickable links.** In the PDF and the Word file every DOI, arXiv ID and URL is now a link
+  (`https://doi.org/...`), so readers no longer have to copy identifiers by hand.
+* Three repeated sentences were shortened so the paper stays at 12 pages.

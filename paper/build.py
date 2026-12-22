@@ -254,6 +254,8 @@ INLINE = re.compile(
     r"|(?P<bold>\*\*(?P<bt>.+?)\*\*)"
     r"|(?P<ital>(?<![\w*])\*(?P<it>[^*\s][^*]*?)\*(?![\w*]))"
     r"|(?P<code>`(?P<ct>[^`]+)`)"
+    r"|(?P<doi>doi:\s*(?P<dv>10\.\d{4,9}/\S+?)(?=[.,;]?(?:\s|$)))"
+    r"|(?P<arxiv>arXiv:(?P<ax>\d{4}\.\d{4,5}(?:v\d+)?))"
     r"|(?P<url>https?://[^\s)]+[^\s).,;])"
     r"|(?P<note>\[AUTHORS?:\s*(?P<nt>[^\]]*)\])"
 )
@@ -263,7 +265,8 @@ UNI_TEX = {"\u2013": "--", "\u2014": "---", "\u2212": "$-$", "\u2264": "$\\leq$"
            "\u2192": "$\\rightarrow$", "\u201c": "``", "\u201d": "''", "\u2018": "`", "\u2019": "'",
            "\u00a0": "~", "\u03c1": "$\\rho$", "\u03c4": "$\\tau$", "\u03c7": "$\\chi$", "\u03b1": "$\\alpha$",
            "\u2009": "\\,", "\u00e9": "\\'e", "\u0161": "\\v{s}", "\u00e8": "\\`e", "\u00f6": "\\\"o",
-           "\u00fc": "\\\"u", "\u00e4": "\\\"a", "\u0107": "\\'c"}
+           "\u00fc": "\\\"u", "\u00e4": "\\\"a", "\u0107": "\\'c", "\u011b": "\\v{e}", "\u017d": "\\v{Z}",
+           "\u017e": "\\v{z}"}
 
 
 def tex_escape(s: str) -> str:
@@ -292,8 +295,18 @@ def to_tex(text: str, doc: dict) -> str:
             out.append("\\emph{" + to_tex(m.group("it"), doc) + "}")
         elif m.group("code"):
             out.append("\\texttt{" + tex_escape(m.group("ct")) + "}")
+        elif m.group("doi"):
+            # IEEE prints "doi: 10.xxxx/yyy"; the DOI itself links to https://doi.org/...
+            dv = m.group("dv")
+            out.append("doi: \\href{https://doi.org/" + dv + "}{\\nolinkurl{" + dv + "}}")
+        elif m.group("arxiv"):
+            ax = m.group("ax")
+            out.append("\\href{https://arxiv.org/abs/" + ax + "}{arXiv:" + ax + "}")
         elif m.group("url"):
-            out.append("\\protect\\url{" + m.group("url") + "}")
+            # Keep "https://" on one line, so a copied link is not split inside the scheme.
+            u = m.group("url")
+            scheme, rest = re.match(r"(https?://)(.*)", u).groups()
+            out.append("\\protect\\href{" + u + "}{\\mbox{" + scheme + "}\\protect\\nolinkurl{" + rest + "}}")
         elif m.group("note"):
             out.append("\\authnote{" + to_tex(m.group("nt"), doc) + "}")
         pos = m.end()
@@ -420,8 +433,15 @@ def to_runs(text: str, doc: dict, style: dict | None = None) -> list[dict]:
             out += to_runs(m.group("it"), doc, {**style, "i": 1})
         elif m.group("code"):
             out.append({"t": m.group("ct"), **style, "mono": 1})
+        elif m.group("doi"):
+            dv = m.group("dv")
+            out.append({"t": "doi: ", **style})
+            out.append({"t": dv, **style, "link": "https://doi.org/" + dv})
+        elif m.group("arxiv"):
+            ax = m.group("ax")
+            out.append({"t": "arXiv:" + ax, **style, "link": "https://arxiv.org/abs/" + ax})
         elif m.group("url"):
-            out.append({"t": m.group("url"), **style})
+            out.append({"t": m.group("url"), **style, "link": m.group("url")})
         elif m.group("note"):
             out.append({"t": "[AUTHOR: ", **style, "b": 1, "red": 1})
             out += [{**r, "b": 1, "red": 1} for r in to_runs(m.group("nt"), doc, style)]
@@ -457,11 +477,15 @@ PREAMBLE = r"""\documentclass[journal]{IEEEtran}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{xcolor}
-\usepackage{url}
+\usepackage[hyphens]{url}
+\makeatletter\def\UrlBigBreaks{\do@url@hyp}\makeatother  % break after '-' but not after ':'
+\def\UrlOrds{\do\*\do\-\do\~\do\:}
+\definecolor{linkblue}{rgb}{0.05,0.20,0.55}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=linkblue]{hyperref}
+\urlstyle{same}
 \newcommand{\authnote}[1]{\textcolor{red}{\textbf{[AUTHOR: #1]}}}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \hyphenation{Java-Script Word-Press Code-Igniter web-pack Seq-uel-ize Lar-a-vel}
-\begin{document}
 """
 
 
@@ -496,6 +520,9 @@ def tex_table(b: dict, doc: dict) -> str:
 def write_latex(doc: dict) -> str:
     m = doc["meta"]
     T = [PREAMBLE]
+    pdf_title = re.sub(r"[{}\\$%#&_^~]", "", m["title"])
+    pdf_authors = "; ".join(re.sub(r"[{}\\$%#&_^~]", "", a) for a in m["authors"].split(", "))
+    T.append("\\hypersetup{pdftitle={" + pdf_title + "},pdfauthor={" + pdf_authors + "}}\n\\begin{document}\n")
     T.append(f"\\title{{{to_tex(m['title'], doc)}}}\n")
     authors = m["authors"].split(", ")
     names = ", ".join(authors[:-1]) + ", and " + authors[-1] if len(authors) > 2 else " and ".join(authors)

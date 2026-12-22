@@ -5,7 +5,7 @@ const fs = require("fs");
 const {
   Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, WidthType,
   AlignmentType, BorderStyle, SectionType, TabStopType, Tab, Header, PageNumber, LevelFormat,
-  VerticalAlign,
+  VerticalAlign, ExternalHyperlink,
 } = require("docx");
 
 const [, , SRC, OUT] = process.argv;
@@ -17,12 +17,18 @@ const FULL_W = 10440;  // 7.25 in text width
 const GAP = 360;       // 0.25 in column gap
 
 // ---------------------------------------------------------------- runs
+const LINK = "0D338C";  // same dark blue as the PDF links
 function runs(list, size = 20, extra = {}) {
-  return (list || []).map((r) => new TextRun({
-    text: r.t, font: r.mono ? "Courier New" : FONT, size: r.mono ? size - 2 : size,
-    bold: !!(r.b || extra.bold), italics: !!(r.i || extra.italics), color: r.red ? RED : undefined,
-    subScript: !!r.sub, superScript: !!r.sup, smallCaps: !!extra.smallCaps,
-  }));
+  return (list || []).map((r) => {
+    const run = new TextRun({
+      text: r.t, font: r.mono ? "Courier New" : FONT, size: r.mono ? size - 2 : size,
+      bold: !!(r.b || extra.bold), italics: !!(r.i || extra.italics),
+      color: r.red ? RED : (r.link ? LINK : undefined),
+      subScript: !!r.sub, superScript: !!r.sup, smallCaps: !!extra.smallCaps,
+    });
+    // DOIs, arXiv IDs and URLs become clickable links (Ctrl+click in Word).
+    return r.link ? new ExternalHyperlink({ link: r.link, children: [run] }) : run;
+  });
 }
 const plain = (t, size = 20, o = {}) => new TextRun({ text: t, font: FONT, size, ...o });
 
