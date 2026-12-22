@@ -85,8 +85,8 @@ OpenAlex, Semantic Scholar, dblp) or the authors' own pages. All 54 exist. Corre
 * **Links.** DOIs added where they exist (NIST SP 500-235, Fenton and Bieman, Nelsen,
   ICSINTESA 2024, ICBIM 2024, IT 2025, the Springer chapter); stable URLs added for the
   references without a DOI (CISQ, USENIX, JMLR, eArticle, FUNAAB, ResearchGate).
-* **Checked and kept.** Dwork and Roth: pages 211–407 as printed in the monograph (Crossref
-  lists 211–487, which is its own error).
+* **Checked and kept.** Dwork and Roth: pages 211–407, as printed on the monograph itself and
+  listed by the publisher and dblp (one Crossref record gives a different end page).
 * **Clickable links.** In the PDF and the Word file every DOI, arXiv ID and URL is now a link
   (`https://doi.org/...`), so readers no longer have to copy identifiers by hand.
 * Three repeated sentences were shortened so the paper stays at 12 pages.
