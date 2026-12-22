@@ -60,6 +60,13 @@ def compute_values() -> dict:
              rule_within1=pct(ds["rule_cc_within_one"]), nloc_median=f"{ds['nloc_median']:.0f}",
              ccn_median=f"{ds['ccn_median']:.0f}")
 
+    env = s["environment"]
+    v.update(py_ver=".".join(env["python"].split(".")[:2]), sk_ver=env["packages"]["scikit-learn"],
+             xgb_ver=env["packages"]["xgboost"])
+    cvt = pd.read_csv(R / "classification_cv.csv").set_index("model").loc["Gradient boosting"]
+    v.update(gb_low_f1=f(cvt["Low_f1_mean"], 2), gb_med_f1=f(cvt["Medium_f1_mean"], 2),
+             gb_high_f1=f(cvt["High_f1_mean"], 2), gb_med_prec=f(cvt["Medium_precision_mean"], 2),
+             gb_med_rec=f(cvt["Medium_recall_mean"], 2))
     v.update(rule_extra_exact=pct(ds["rule_plus_lizard_extra_exact_agreement"]),
              php_extra_share=pct(ds["share_with_lizard_extra_by_language"]["PHP"]),
              js_extra_share=pct(ds["share_with_lizard_extra_by_language"]["JavaScript"]),

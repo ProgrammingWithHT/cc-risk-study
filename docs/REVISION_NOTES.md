@@ -34,8 +34,8 @@ research questions and rebuilds the evidence so that every number can be checked
 * Every number is generated from `results/summary.json`; tables are built from the result files.
 * Threats to validity cover construct, internal, external and conclusion validity and privacy.
 * IEEE two-column LaTeX and Word versions are built from one source (`paper/manuscript.md`).
-* Remaining author tasks are marked in red: the ORCID iD, the pages and DOI of Kataieva and Nemec,
-  and a check of the AI-use statement.
+* Remaining author tasks are marked in red: ORCID iDs, the second author's department and the
+  funding statement, the pages and DOI of Kataieva and Nemec, and a check of the AI-use statement.
 
 ## December 2026 check
 
@@ -63,3 +63,10 @@ research questions and rebuilds the evidence so that every number can be checked
   forest; across folds, gradient boosting is significantly ahead of Naive Bayes and the decision
   tree only. The text was revised accordingly, and every statement in it was re-checked
   against the result files.
+
+## December 2026: second author
+
+* Abqa Javed (abqa.javed@uet.edu.pk) added as second author; Hamza Tahir Chaudhary remains first
+  and corresponding author. The AI-use statement now speaks for both authors.
+* Added: a funding statement, the software versions used, an ethics sentence (public code only,
+  no human participants) and the per-class F1 of the best model.

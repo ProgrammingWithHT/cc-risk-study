@@ -18,3 +18,17 @@ keywords:
   - synthetic data
   - JavaScript
   - PHP
+preferred-citation:
+  type: unpublished
+  title: "Cyclomatic Complexity Risk in JavaScript and PHP: A Reproducible Correlation and Machine-Learning Study With a Privacy-Preserving Synthetic Twin"
+  authors:
+    - family-names: Chaudhary
+      given-names: Hamza Tahir
+      email: hamzach3163@gmail.com
+      affiliation: "Department of Computer Science, University of Engineering and Technology, Lahore, Pakistan"
+    - family-names: Javed
+      given-names: Abqa
+      email: abqa.javed@uet.edu.pk
+      affiliation: "Department of Computer Science, University of Engineering and Technology, Lahore, Pakistan"
+  year: 2026
+  notes: "Manuscript; code and data at https://github.com/ProgrammingWithHT/cc-risk-study"
