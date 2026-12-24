@@ -92,3 +92,20 @@ OpenAlex, Semantic Scholar, dblp) or the authors' own pages. All 54 exist. Corre
 * Three repeated sentences were shortened so the paper stays at 12 pages.
 * The AI-use statement in the Acknowledgment is now a single sentence, and its author note was
   removed.
+
+## December 2026: IJEET journal version
+
+* The paper is now also in the Word template of the *International Journal of Emerging
+  Engineering and Technology* (IJEET), the journal chosen for submission (`paper/ijeet/`). Its
+  text, numbers, tables, equations, figures and references are unchanged.
+* Changes the journal asks for: six keywords in alphabetical order; the template's title block;
+  the end statements in the template's order (Funding, Conflicts of Interest, Author
+  Contributions, Institutional Review Board, Informed Consent, Data Availability, Consent for
+  Publication); and the AI Use Statement, with the model version, directly before the
+  References, as the IJEET AI policy requires. The Acknowledgment, which held only the AI
+  statement, is no longer needed.
+* The figures are also supplied as separate files (`paper/ijeet/figures/chaud1.pdf` to
+  `chaud11.pdf`), named as the template asks.
+* The template's first-page licence footer was cut off at the page edge. The same logo and
+  wording now fit on the page. The header's example volume and year are now placeholders for
+  the journal to fill in.

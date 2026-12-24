@@ -1,7 +1,7 @@
 PY ?= python3
 export PYTHONPATH := src
 
-.PHONY: all install mine analyze quick figures test paper clean private-twin
+.PHONY: all install mine analyze quick figures test paper paper-ijeet clean private-twin
 
 all: mine analyze            ## full study: clone + extract metrics, all analyses, figures
 
@@ -36,6 +36,9 @@ private-twin:
 
 paper:                       ## build the IEEE two-column PDF (needs a TeX distribution)
 	cd paper/latex && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex
+
+paper-ijeet:                 ## the IJEET journal version: Word file and PDF (needs pandoc, pdftoppm, LibreOffice)
+	$(PY) paper/ijeet/build_ijeet.py --pdf
 
 clean:
 	rm -rf results/figures/*.png results/figures/*.pdf

@@ -10,4 +10,7 @@
 Requirements: Python with pandas, pandoc, Node.js with `docx`, and pdflatex for the PDF.
 
 To submit with LaTeX, upload the `latex/` folder (main.tex, IEEEtran.cls, figures/).
+
+`ijeet/` is the version for the journal the paper is submitted to (IJEET): the same paper in the
+journal's Word template, with its end statements and AI Use Statement. See `ijeet/README.md`.
 Red `[AUTHOR: ...]` notes mark details only the author can supply.
